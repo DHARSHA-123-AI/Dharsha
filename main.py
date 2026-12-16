@@ -1,4 +1,5 @@
 import html
+import os
 import sqlite3
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -6,8 +7,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse
 
 
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", 8000))
 DATABASE = Path(__file__).with_name("students.db")
 SUBJECTS = ("Python", "Maths", "Science", "English", "Computer")
 
